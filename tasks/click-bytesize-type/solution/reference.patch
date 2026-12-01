@@ -1,0 +1,50 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..2399bb3 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -54,6 +54,7 @@ from .termui import secho as secho
+ from .termui import style as style
+ from .termui import unstyle as unstyle
+ from .types import BOOL as BOOL
++from .types import ByteSize as ByteSize
+ from .types import Choice as Choice
+ from .types import DateTime as DateTime
+ from .types import File as File
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..9de47e1 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -1343,6 +1343,33 @@ def _guess_type(
+     return type(item)
+ 
+ 
++
++class ByteSize(ParamType):
++    """Convert sizes like ``"10KB"`` or ``"2 MB"`` to a number of bytes."""
++
++    name = "bytesize"
++    _units = {"": 1, "B": 1, "KB": 1024, "MB": 1024**2, "GB": 1024**3}
++
++    def convert(self, value, param, ctx):
++        if isinstance(value, int) and not isinstance(value, bool):
++            return value
++        text = str(value).strip().upper()
++        split = len(text)
++        while split > 0 and text[split - 1].isalpha():
++            split -= 1
++        number, unit = text[:split].strip(), text[split:]
++        try:
++            amount = float(number)
++        except ValueError:
++            self.fail(f"{value!r} is not a valid byte size.", param, ctx)
++        if amount < 0 or unit not in self._units:
++            self.fail(f"{value!r} is not a valid byte size.", param, ctx)
++        return int(amount * self._units[unit])
++
++    def __repr__(self):
++        return "BYTESIZE"
++
++    
+ @t.overload
+ def convert_type(ty: None, default: None = None) -> StringParamType: ...
+ @t.overload
