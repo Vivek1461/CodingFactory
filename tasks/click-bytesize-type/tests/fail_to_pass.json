@@ -1,0 +1,17 @@
+[
+  "tests/test_bytesize.py::test_bytesize_converts[512-512]",
+  "tests/test_bytesize.py::test_bytesize_converts[0-0]",
+  "tests/test_bytesize.py::test_bytesize_converts[10B-10]",
+  "tests/test_bytesize.py::test_bytesize_converts[1KB-1024]",
+  "tests/test_bytesize.py::test_bytesize_converts[2mb-2097152]",
+  "tests/test_bytesize.py::test_bytesize_converts[1GB-1073741824]",
+  "tests/test_bytesize.py::test_bytesize_converts[2 MB-2097152]",
+  "tests/test_bytesize.py::test_bytesize_converts[1.5KB-1536]",
+  "tests/test_bytesize.py::test_bytesize_invalid_raises[abc]",
+  "tests/test_bytesize.py::test_bytesize_invalid_raises[-1KB]",
+  "tests/test_bytesize.py::test_bytesize_invalid_raises[5XB]",
+  "tests/test_bytesize.py::test_bytesize_invalid_raises[KB]",
+  "tests/test_bytesize.py::test_bytesize_name_and_exports",
+  "tests/test_bytesize.py::test_bytesize_as_option",
+  "tests/test_bytesize.py::test_bytesize_option_rejects_bad_value"
+]
