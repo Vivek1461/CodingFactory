@@ -1,29 +1,30 @@
-# Add a `Port` parameter type
+# Make `Choice` tolerate surrounding whitespace
 
-The repository at `/app` is the Click library. Add a new parameter type,
-`click.Port`, that converts a TCP port number given as text into an integer.
-It must work as `type=click.Port()` for options and arguments.
+The repository at `/app` is the Click library. Change `click.Choice` so that
+a value with leading or trailing whitespace still matches a choice.
 
 ## Behavior
 
-- A valid port is a whole number from 1 to 65535: `"8080"` -> `8080`.
-- The boundaries are valid: `"1"` -> `1`, `"65535"` -> `65535`.
-- Surrounding whitespace is ignored: `" 80 "` -> `80`.
-- Anything outside the range is invalid: `"0"`, `"65536"`, `"-1"`.
-- Anything that is not a plain whole number is invalid: `"abc"`, `""`,
-  `"80.5"`.
-- Invalid input raises `click.BadParameter` (so a command line exits with
-  code 2 and a usage error).
-- The type's `name` attribute is `"port"`.
-- `Port` must be importable as `click.Port` and `click.types.Port`.
+- `click.Choice(["red", "green"])` converts `" red "` to `"red"`, and
+  `"\tgreen\n"` to `"green"`.
+- Exact matching keeps priority. The whitespace-stripped value is only tried
+  when the original value does not match any choice. A choice that itself
+  contains whitespace still works: with `Choice([" a ", "b"])`, the value
+  `" a "` returns `" a "` and `" b "` returns `"b"`.
+- This works with `case_sensitive=False`: `"  RED"` returns `"red"` for
+  `Choice(["red", "green"], case_sensitive=False)`.
+- A value that matches nothing, even after stripping, is still invalid:
+  `" blue "` and `"   "` raise `click.BadParameter` (exit code 2 on a command
+  line).
+- The returned value is always the original choice object, as before.
 
 ## Example
 
     @click.command()
-    @click.option("--port", type=click.Port())
-    def cli(port):
-        click.echo(port)
+    @click.option("--color", type=click.Choice(["red", "green"]))
+    def cli(color):
+        click.echo(color)
 
-    # --port 8080  prints 8080
+    # --color " red "  prints red
 
 Existing Click behavior must not change.

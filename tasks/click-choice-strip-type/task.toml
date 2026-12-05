@@ -2,11 +2,11 @@ schema_version = "1.4"
 artifacts = []
 
 [task]
-name = "hackathon/click-port-type"
+name = "hackathon/click-choice-strip-type"
 version = "1.0.0"
-description = "Add a click.Port parameter type that converts values like 8080 to a valid TCP port number."
+description = "Make click.Choice accept values with surrounding whitespace."
 authors = []
-keywords = ["click", "python", "feature"]
+keywords = ["click", "python", "choice", "enhancement"]
 
 [metadata]
 repository = "https://github.com/pallets/click"
@@ -14,7 +14,7 @@ repo_tag = "8.5.1"
 base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
 license = "BSD-3-Clause"
 task_type = "feature"
-difficulty = "easy"
+difficulty = "medium"
 
 [verifier]
 timeout_sec = 600.0

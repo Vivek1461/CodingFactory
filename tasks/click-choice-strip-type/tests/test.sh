@@ -2,7 +2,7 @@
 mkdir -p /logs/verifier
 cd /app || { echo 0.0 > /logs/verifier/reward.txt; exit 0; }
 
-cp /tests/test_port.py /app/tests/test_port.py
+cp /tests/test_choice_strip.py /app/tests/test_choice_strip.py
 
 python -m pytest -p no:cacheprovider -q -rp > /logs/verifier/pytest.log 2>&1
 
