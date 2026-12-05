@@ -1,0 +1,15 @@
+[
+    "tests/test_keyvalue.py::test_keyvalue_converts[a=b-expected0]",
+    "tests/test_keyvalue.py::test_keyvalue_converts[a=b=c-expected1]",
+    "tests/test_keyvalue.py::test_keyvalue_converts[ a = b -expected2]",
+    "tests/test_keyvalue.py::test_keyvalue_converts[a=-expected3]",
+    "tests/test_keyvalue.py::test_keyvalue_converts[k=hello world-expected4]",
+    "tests/test_keyvalue.py::test_keyvalue_invalid_raises[ab]",
+    "tests/test_keyvalue.py::test_keyvalue_invalid_raises[]",
+    "tests/test_keyvalue.py::test_keyvalue_invalid_raises[=b]",
+    "tests/test_keyvalue.py::test_keyvalue_invalid_raises[ =b]",
+    "tests/test_keyvalue.py::test_keyvalue_invalid_raises[   ]",
+    "tests/test_keyvalue.py::test_keyvalue_name_and_exports",
+    "tests/test_keyvalue.py::test_keyvalue_as_option",
+    "tests/test_keyvalue.py::test_keyvalue_option_rejects_bad_value"
+]
