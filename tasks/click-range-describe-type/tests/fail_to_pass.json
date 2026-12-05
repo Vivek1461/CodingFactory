@@ -1,3 +1,7 @@
 [
-
+    "tests/test_range_describe.py::test_int_range_describe",
+    "tests/test_range_describe.py::test_float_range_describe",
+    "tests/test_range_describe.py::test_range_repr",
+    "tests/test_range_describe.py::test_unbounded_range_help_has_no_none",
+    "tests/test_range_describe.py::test_bounded_range_error_message_unchanged"
 ]
