@@ -1,0 +1,26 @@
+{
+    "project": "Code Task Factory",
+    "task": "click-choice-strip-type",
+    "timestamp": "20261205_182230",
+    "overall_status": "PASSED",
+    "validation_results": [
+        {
+            "agent": "nop",
+            "command": "harbor run -p tasks/click-choice-strip-type -a nop -k 1 -o out\\factory\\click-choice-strip-type_20261205_182230\\nop --no-delete -y",
+            "exit_code": 0,
+            "expected_reward": 0.0,
+            "actual_reward": 0.0,
+            "passed": true,
+            "log_file": "out\\factory\\click-choice-strip-type_20261205_182230\\nop.log"
+        },
+        {
+            "agent": "oracle",
+            "command": "harbor run -p tasks/click-choice-strip-type -a oracle -k 1 -o out\\factory\\click-choice-strip-type_20261205_182230\\oracle --no-delete -y",
+            "exit_code": 0,
+            "expected_reward": 1.0,
+            "actual_reward": 1.0,
+            "passed": true,
+            "log_file": "out\\factory\\click-choice-strip-type_20261205_182230\\oracle.log"
+        }
+    ]
+}
