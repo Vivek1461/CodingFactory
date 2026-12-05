@@ -15,4 +15,4 @@ PASSED tests/test_bytesize.py::test_bytesize_invalid_raises[KB]
 PASSED tests/test_bytesize.py::test_bytesize_name_and_exports
 PASSED tests/test_bytesize.py::test_bytesize_as_option
 PASSED tests/test_bytesize.py::test_bytesize_option_rejects_bad_value
-15 passed in 0.04s
+15 passed in 0.05s
