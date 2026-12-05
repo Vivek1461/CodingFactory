@@ -22,5 +22,25 @@
             "passed": true,
             "log_file": "out\\factory\\click-bytesize-type_20261205_165220\\oracle.log"
         }
-    ]
+    ],
+    "task_metadata": {},
+    "test_counts": {},
+    "repository_analysis": {
+        "ok": false,
+        "checks": [
+            {
+                "check": "task directory exists",
+                "passed": false,
+                "detail": "tasks\\validation"
+            }
+        ]
+    },
+    "exit_codes": {
+        "nop": 0,
+        "oracle": 0
+    },
+    "rewards": {
+        "nop": 0.0,
+        "oracle": 1.0
+    }
 }

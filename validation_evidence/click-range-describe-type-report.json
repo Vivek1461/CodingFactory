@@ -42,7 +42,7 @@
             {
                 "check": "task directory exists",
                 "passed": true,
-                "detail": "C:\\CF\\CodingFActory\\CodingFActory\\tasks\\click-range-describe-type"
+                "detail": "tasks\\click-range-describe-type"
             },
             {
                 "check": "file present: instruction.md",

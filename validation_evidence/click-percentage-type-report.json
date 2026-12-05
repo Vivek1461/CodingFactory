@@ -22,5 +22,106 @@
             "passed": true,
             "log_file": "out\\factory\\click-percentage-type_20261205_173222\\oracle.log"
         }
-    ]
+    ],
+    "task_metadata": {
+        "task_name": "hackathon/click-percentage-type",
+        "version": "1.0.0",
+        "repository": "https://github.com/pallets/click",
+        "repo_tag": "8.5.1",
+        "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+        "task_type": "feature",
+        "difficulty": "easy"
+    },
+    "test_counts": {
+        "feature_tests": 16,
+        "regression_tests": 2434
+    },
+    "repository_analysis": {
+        "ok": true,
+        "checks": [
+            {
+                "check": "task directory exists",
+                "passed": true,
+                "detail": "tasks\\click-percentage-type"
+            },
+            {
+                "check": "file present: instruction.md",
+                "passed": true,
+                "detail": ""
+            },
+            {
+                "check": "file present: task.toml",
+                "passed": true,
+                "detail": ""
+            },
+            {
+                "check": "file present: environment/Dockerfile",
+                "passed": true,
+                "detail": ""
+            },
+            {
+                "check": "file present: solution/reference.patch",
+                "passed": true,
+                "detail": ""
+            },
+            {
+                "check": "file present: solution/solve.sh",
+                "passed": true,
+                "detail": ""
+            },
+            {
+                "check": "file present: tests/test.sh",
+                "passed": true,
+                "detail": ""
+            },
+            {
+                "check": "file present: tests/grade.py",
+                "passed": true,
+                "detail": ""
+            },
+            {
+                "check": "file present: tests/fail_to_pass.json",
+                "passed": true,
+                "detail": ""
+            },
+            {
+                "check": "file present: tests/pass_to_pass.json",
+                "passed": true,
+                "detail": ""
+            },
+            {
+                "check": "base_commit is 40-char hex",
+                "passed": true,
+                "detail": ""
+            },
+            {
+                "check": "repository url set",
+                "passed": true,
+                "detail": ""
+            },
+            {
+                "check": "Dockerfile pins base_commit",
+                "passed": true,
+                "detail": ""
+            },
+            {
+                "check": "fail_to_pass is not empty",
+                "passed": true,
+                "detail": "count=16"
+            },
+            {
+                "check": "pass_to_pass is not empty",
+                "passed": true,
+                "detail": "count=2434"
+            }
+        ]
+    },
+    "exit_codes": {
+        "nop": 0,
+        "oracle": 0
+    },
+    "rewards": {
+        "nop": 0.0,
+        "oracle": 1.0
+    }
 }
