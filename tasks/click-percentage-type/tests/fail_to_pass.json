@@ -1,0 +1,18 @@
+[
+    "tests/test_percentage.py::test_percentage_converts[50%-0.5]",
+    "tests/test_percentage.py::test_percentage_converts[100%-1.0]",
+    "tests/test_percentage.py::test_percentage_converts[0%-0.0]",
+    "tests/test_percentage.py::test_percentage_converts[0.25-0.25]",
+    "tests/test_percentage.py::test_percentage_converts[1-1.0]",
+    "tests/test_percentage.py::test_percentage_converts[50 %-0.5]",
+    "tests/test_percentage.py::test_percentage_converts[12.5%-0.125]",
+    "tests/test_percentage.py::test_percentage_invalid_raises[abc]",
+    "tests/test_percentage.py::test_percentage_invalid_raises[%]",
+    "tests/test_percentage.py::test_percentage_invalid_raises[150%]",
+    "tests/test_percentage.py::test_percentage_invalid_raises[-5%]",
+    "tests/test_percentage.py::test_percentage_invalid_raises[2]",
+    "tests/test_percentage.py::test_percentage_invalid_raises[5x%]",
+    "tests/test_percentage.py::test_percentage_name_and_exports",
+    "tests/test_percentage.py::test_percentage_as_option",
+    "tests/test_percentage.py::test_percentage_option_rejects_bad_value"
+]

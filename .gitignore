@@ -42,3 +42,7 @@ Thumbs.db
 
 # Logs
 *.log
+
+.venv-local312/
+jobs/
+logs/

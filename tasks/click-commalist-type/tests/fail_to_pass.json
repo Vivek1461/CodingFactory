@@ -1,0 +1,15 @@
+[
+    "tests/test_commalist.py::test_commalist_converts[a,b,c-expected0]",
+    "tests/test_commalist.py::test_commalist_converts[a, b ,c-expected1]",
+    "tests/test_commalist.py::test_commalist_converts[a,,b-expected2]",
+    "tests/test_commalist.py::test_commalist_converts[a-expected3]",
+    "tests/test_commalist.py::test_commalist_converts[ a -expected4]",
+    "tests/test_commalist.py::test_commalist_converts[a,b,-expected5]",
+    "tests/test_commalist.py::test_commalist_invalid_raises[]",
+    "tests/test_commalist.py::test_commalist_invalid_raises[   ]",
+    "tests/test_commalist.py::test_commalist_invalid_raises[,]",
+    "tests/test_commalist.py::test_commalist_invalid_raises[ , ]",
+    "tests/test_commalist.py::test_commalist_name_and_exports",
+    "tests/test_commalist.py::test_commalist_as_option",
+    "tests/test_commalist.py::test_commalist_option_rejects_bad_value"
+]

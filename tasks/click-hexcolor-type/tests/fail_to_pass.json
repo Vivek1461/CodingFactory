@@ -1,0 +1,17 @@
+[
+    "tests/test_hexcolor.py::test_hexcolor_converts[#ff00aa-expected0]",
+    "tests/test_hexcolor.py::test_hexcolor_converts[#f0a-expected1]",
+    "tests/test_hexcolor.py::test_hexcolor_converts[ff00aa-expected2]",
+    "tests/test_hexcolor.py::test_hexcolor_converts[#FF00AA-expected3]",
+    "tests/test_hexcolor.py::test_hexcolor_converts[#000000-expected4]",
+    "tests/test_hexcolor.py::test_hexcolor_converts[#fff-expected5]",
+    "tests/test_hexcolor.py::test_hexcolor_converts[  #0a0b0c -expected6]",
+    "tests/test_hexcolor.py::test_hexcolor_invalid_raises[#ff]",
+    "tests/test_hexcolor.py::test_hexcolor_invalid_raises[#ff00a]",
+    "tests/test_hexcolor.py::test_hexcolor_invalid_raises[#ff00aabb]",
+    "tests/test_hexcolor.py::test_hexcolor_invalid_raises[#gg0000]",
+    "tests/test_hexcolor.py::test_hexcolor_invalid_raises[]",
+    "tests/test_hexcolor.py::test_hexcolor_name_and_exports",
+    "tests/test_hexcolor.py::test_hexcolor_as_option",
+    "tests/test_hexcolor.py::test_hexcolor_option_rejects_bad_value"
+]

@@ -1,0 +1,41 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..a1ff1b7 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -56,6 +56,7 @@ from .termui import unstyle as unstyle
+ from .types import BOOL as BOOL
+ from .types import Choice as Choice
+ from .types import DateTime as DateTime
++from .types import KeyValue as KeyValue
+ from .types import File as File
+ from .types import FLOAT as FLOAT
+ from .types import FloatRange as FloatRange
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..6d6ecae 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -1343,6 +1343,24 @@ def _guess_type(
+     return type(item)
+ 
+ 
++class KeyValue(ParamType):
++    """Convert text like ``"a=b"`` to a ``("a", "b")`` tuple."""
++
++    name = "keyvalue"
++
++    def convert(self, value, param, ctx):
++        if isinstance(value, tuple) and len(value) == 2:
++            return value
++        key, sep, val = str(value).partition("=")
++        key = key.strip()
++        if not sep or not key:
++            self.fail(f"{value!r} is not a valid key=value pair.", param, ctx)
++        return (key, val.strip())
++
++    def __repr__(self):
++        return "KEYVALUE"
++
++
+ @t.overload
+ def convert_type(ty: None, default: None = None) -> StringParamType: ...
+ @t.overload
