@@ -1,0 +1,41 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..7f52d4f 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -56,6 +56,7 @@ from .termui import unstyle as unstyle
+ from .types import BOOL as BOOL
+ from .types import Choice as Choice
+ from .types import DateTime as DateTime
++from .types import CommaList as CommaList
+ from .types import File as File
+ from .types import FLOAT as FLOAT
+ from .types import FloatRange as FloatRange
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..5d7a5d1 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -1343,6 +1343,24 @@ def _guess_type(
+     return type(item)
+ 
+ 
++class CommaList(ParamType):
++    """Convert text like ``"a, b,c"`` to the list ``["a", "b", "c"]``."""
++
++    name = "commalist"
++
++    def convert(self, value, param, ctx):
++        if isinstance(value, list):
++            return list(value)
++        parts = [part.strip() for part in str(value).split(",")]
++        items = [part for part in parts if part]
++        if not items:
++            self.fail(f"{value!r} is not a valid comma separated list.", param, ctx)
++        return items
++
++    def __repr__(self):
++        return "COMMALIST"
++
++
+ @t.overload
+ def convert_type(ty: None, default: None = None) -> StringParamType: ...
+ @t.overload

@@ -1,0 +1,44 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..afa419e 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -56,6 +56,7 @@ from .termui import unstyle as unstyle
+ from .types import BOOL as BOOL
+ from .types import Choice as Choice
+ from .types import DateTime as DateTime
++from .types import Port as Port
+ from .types import File as File
+ from .types import FLOAT as FLOAT
+ from .types import FloatRange as FloatRange
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..8413e9d 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -1343,6 +1343,27 @@ def _guess_type(
+     return type(item)
+ 
+ 
++class Port(ParamType):
++    """Convert a TCP port like ``"8080"`` to an int between 1 and 65535."""
++
++    name = "port"
++
++    def convert(self, value, param, ctx):
++        if isinstance(value, int) and not isinstance(value, bool):
++            number = value
++        else:
++            text = str(value).strip()
++            if not text.isascii() or not text.isdigit():
++                self.fail(f"{value!r} is not a valid port.", param, ctx)
++            number = int(text)
++        if not 1 <= number <= 65535:
++            self.fail(f"{value!r} is not a valid port.", param, ctx)
++        return number
++
++    def __repr__(self):
++        return "PORT"
++
++
+ @t.overload
+ def convert_type(ty: None, default: None = None) -> StringParamType: ...
+ @t.overload

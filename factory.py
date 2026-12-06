@@ -1,4 +1,4 @@
-
+import os; os.environ.setdefault("PYTHONUTF8", "1")
 import argparse
 import json
 import re
@@ -222,7 +222,6 @@ def main():
         "overall_status": "PASSED" if overall_passed else "FAILED",
         "validation_results": results
     }
-
     report_path = run_dir / "validation-report.json"
 
     report_path.write_text(
@@ -230,10 +229,12 @@ def main():
         encoding="utf-8"
     )
 
+    from factory_extras import enrich_report
+    enrich_report(report_path, ROOT / config["task_path"])
+
     print("\n" + "=" * 50)
     print("FACTORY VALIDATION SUMMARY")
     print("=" * 50)
-
     for result in results:
         print(
             f"{result['agent'].upper()}: "

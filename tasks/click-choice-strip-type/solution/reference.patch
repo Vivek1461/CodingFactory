@@ -1,0 +1,14 @@
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..8af4e7d 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -462,6 +462,9 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+         normed_value = self.normalize_choice(choice=value, ctx=ctx)
+         normalized_mapping = self._normalized_mapping(ctx=ctx)
+ 
++        if isinstance(value, str) and normed_value not in normalized_mapping.values():
++            normed_value = self.normalize_choice(choice=value.strip(), ctx=ctx)
++
+         try:
+             return next(
+                 original

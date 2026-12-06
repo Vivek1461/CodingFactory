@@ -1,0 +1,49 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..6cc5ca7 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -56,6 +56,7 @@ from .termui import unstyle as unstyle
+ from .types import BOOL as BOOL
+ from .types import Choice as Choice
+ from .types import DateTime as DateTime
++from .types import Percentage as Percentage
+ from .types import File as File
+ from .types import FLOAT as FLOAT
+ from .types import FloatRange as FloatRange
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..7711746 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -1343,6 +1343,32 @@ def _guess_type(
+     return type(item)
+ 
+ 
++class Percentage(ParamType):
++    """Convert values like ``"50%"`` to a float fraction between 0 and 1."""
++
++    name = "percentage"
++
++    def convert(self, value, param, ctx):
++        if isinstance(value, float) and 0 <= value <= 1:
++            return value
++        text = str(value).strip()
++        is_percent = text.endswith("%")
++        if is_percent:
++            text = text[:-1].strip()
++        try:
++            amount = float(text)
++        except ValueError:
++            self.fail(f"{value!r} is not a valid percentage.", param, ctx)
++        if is_percent:
++            amount = amount / 100
++        if not (0 <= amount <= 1):
++            self.fail(f"{value!r} is not a valid percentage.", param, ctx)
++        return amount
++
++    def __repr__(self):
++        return "PERCENTAGE"
++
++
+ @t.overload
+ def convert_type(ty: None, default: None = None) -> StringParamType: ...
+ @t.overload

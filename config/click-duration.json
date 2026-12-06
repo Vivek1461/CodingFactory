@@ -1,0 +1,11 @@
+{
+    "project_name": "Code Task Factory",
+    "task_name": "click-duration-type",
+    "task_path": "tasks/click-duration-type",
+    "output_root": "out/factory",
+    "attempts": 1,
+    "expected_rewards": {
+        "nop": 0.0,
+        "oracle": 1.0
+    }
+}

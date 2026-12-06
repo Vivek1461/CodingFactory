@@ -1,0 +1,16 @@
+[
+    "tests/test_port.py::test_port_converts[8080-8080]",
+    "tests/test_port.py::test_port_converts[1-1]",
+    "tests/test_port.py::test_port_converts[65535-65535]",
+    "tests/test_port.py::test_port_converts[80-80]",
+    "tests/test_port.py::test_port_converts[ 80 -80]",
+    "tests/test_port.py::test_port_invalid_raises[0]",
+    "tests/test_port.py::test_port_invalid_raises[65536]",
+    "tests/test_port.py::test_port_invalid_raises[-1]",
+    "tests/test_port.py::test_port_invalid_raises[abc]",
+    "tests/test_port.py::test_port_invalid_raises[]",
+    "tests/test_port.py::test_port_invalid_raises[80.5]",
+    "tests/test_port.py::test_port_name_and_exports",
+    "tests/test_port.py::test_port_as_option",
+    "tests/test_port.py::test_port_option_rejects_bad_value"
+]

@@ -1,0 +1,25 @@
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..103275e 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -716,6 +716,9 @@ class _NumberRangeBase(
+ 
+     def _describe_range(self) -> str:
+         """Describe the range for use in help text."""
++        if self.min is None and self.max is None:
++            return ""
++
+         if self.min is None:
+             op = "<" if self.max_open else "<="
+             return f"x{op}{self.max}"
+@@ -730,7 +733,9 @@ class _NumberRangeBase(
+ 
+     def __repr__(self) -> str:
+         clamp = " clamped" if self.clamp else ""
+-        return f"<{type(self).__name__} {self._describe_range()}{clamp}>"
++        described = self._describe_range()
++        range_part = f" {described}" if described else ""
++        return f"<{type(self).__name__}{range_part}{clamp}>"
+ 
+ 
+ class IntParamType(_NumberParamTypeBase[t.SupportsInt | t.SupportsIndex, int]):

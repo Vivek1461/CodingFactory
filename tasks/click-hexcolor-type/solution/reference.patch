@@ -1,0 +1,44 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..8df25e8 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -56,6 +56,7 @@ from .termui import unstyle as unstyle
+ from .types import BOOL as BOOL
+ from .types import Choice as Choice
+ from .types import DateTime as DateTime
++from .types import HexColor as HexColor
+ from .types import File as File
+ from .types import FLOAT as FLOAT
+ from .types import FloatRange as FloatRange
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..33e3c82 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -1343,6 +1343,27 @@ def _guess_type(
+     return type(item)
+ 
+ 
++class HexColor(ParamType):
++    """Convert hex colors like ``"#ff00aa"`` to an ``(r, g, b)`` tuple."""
++
++    name = "hexcolor"
++
++    def convert(self, value, param, ctx):
++        if isinstance(value, tuple) and len(value) == 3:
++            return value
++        text = str(value).strip()
++        if text.startswith("#"):
++            text = text[1:]
++        if len(text) == 3:
++            text = "".join(ch * 2 for ch in text)
++        if len(text) != 6 or any(ch not in "0123456789abcdefABCDEF" for ch in text):
++            self.fail(f"{value!r} is not a valid hex color.", param, ctx)
++        return (int(text[0:2], 16), int(text[2:4], 16), int(text[4:6], 16))
++
++    def __repr__(self):
++        return "HEXCOLOR"
++
++
+ @t.overload
+ def convert_type(ty: None, default: None = None) -> StringParamType: ...
+ @t.overload

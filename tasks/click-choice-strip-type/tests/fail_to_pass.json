@@ -1,0 +1,10 @@
+[
+    "tests/test_choice_strip.py::test_choice_strips_whitespace[ red -red]",
+    "tests/test_choice_strip.py::test_choice_strips_whitespace[red\\n-red]",
+    "tests/test_choice_strip.py::test_choice_strips_whitespace[\\tgreen  -green]",
+    "tests/test_choice_strip.py::test_choice_strip_case_insensitive",
+    "tests/test_choice_strip.py::test_choice_with_whitespace_choice_keeps_exact_match",
+    "tests/test_choice_strip.py::test_choice_strip_still_rejects_unknown",
+    "tests/test_choice_strip.py::test_choice_strip_as_option",
+    "tests/test_choice_strip.py::test_choice_strip_option_rejects_bad_value"
+]
